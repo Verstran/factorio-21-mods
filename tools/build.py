@@ -11,54 +11,54 @@ TEXT_EXT = {".lua", ".json", ".cfg", ".md", ".txt"}
 
 # old name -> (new version, license for portal, list of change notes, extra)
 MODS = {
-    "Electric Furnaces": ("2.5.3", "MIT", [
+    "Electric Furnaces": ("2.5.4", "MIT", [
         "Updated for Factorio 2.1.",
     ], {"author_lic": "GotLag"}),
-    "FasterRoboportChargingUpdated": ("0.5.1", "Unlicense", [
+    "FasterRoboportChargingUpdated": ("0.5.2", "Unlicense", [
         "Updated for Factorio 2.1.",
     ], {}),
-    "Lighted-Poles-Plus": ("2.0.5", "MIT", [
+    "Lighted-Poles-Plus": ("2.0.6", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: hidden lamps used the removed write access to LuaEntity::minable (now minable_flag).",
     ], {}),
-    "Load-Furn-2-SpaceAgeFix": ("0.2.14", "MIT", [
+    "Load-Furn-2-SpaceAgeFix": ("0.2.15", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: recipes used RecipePrototype::category, which 2.1 ignores (furnace recipes, wood->coal and steel recipe were in the wrong category).",
         "Fixed: legacy mode did not detect vanilla recipes because of the new 'categories' array.",
         "Fixed: loader snapping and train loading used the old 8-direction values (0/2/4/6) and only worked facing north since Factorio 2.0.",
         "Fixed: underground belt snapping used the removed LuaEntity::neighbours (now underground_belt_neighbour).",
     ], {"author_lic": "fartdog, LightningMaster"}),
-    "PipeVisualizer-Updated": ("2.4.5", "MIT", [
+    "PipeVisualizer-Updated": ("2.4.6", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: LuaFluidBox was removed in 2.1; all fluid access now uses the new LuaEntity fluid methods.",
         "Fixed: PipeConnection::target is now the LuaEntity itself.",
         "Fixed: color-by-fluid never used the fluid segment contents (operator precedence bug).",
     ], {}),
-    "RampantResources": ("1.3.1", "GPLv3", [
+    "RampantResources": ("1.3.2", "GPLv3", [
         "Updated for Factorio 2.1.",
         "Takes over the saved data of the original RampantResources mod (migrates_from), so resource amounts are not re-rolled.",
     ], {"migrates_from": True}),
-    "TheBigFurnace-Fork": ("0.2.2", "Unlicense", [
+    "TheBigFurnace-Fork": ("0.2.3", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: recipes used RecipePrototype::category, which 2.1 ignores (big smelting recipes could be crafted in assemblers/by hand).",
     ], {}),
-    "UltimateBeltsSpaceAge": ("1.3.1", "MIT", [
+    "UltimateBeltsSpaceAge": ("1.3.2", "MIT", [
         "Updated for Factorio 2.1.",
     ], {}),
-    "beltcounter2": ("0.1.1", "Unlicense", [
+    "beltcounter2": ("0.1.2", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: data was stored in 'global' (renamed to 'storage' in 2.0) and therefore never saved; belt counters stopped working after loading a save.",
         "Fixed: existing belt counters are re-registered on load/update.",
         "Fixed: removed LuaEntity APIs in library code (minable, fluidbox, remove_fluid).",
     ], {}),
-    "big-heat-furnace": ("0.0.6", "Unlicense", [
+    "big-heat-furnace": ("0.0.7", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: library code used removed recipe 'category' / item 'fuel_category' fields.",
     ], {}),
 }
 # kept under its original name (library other mods depend on by name), local use only
 LOCAL_ONLY = {
-    "simhelper": ("1.1.8", ["Updated for Factorio 2.1.", "Fixed: modloader uses 'storage' instead of 'global'."]),
+    "simhelper": ("1.1.9", ["Updated for Factorio 2.1.", "Fixed: modloader uses 'storage' instead of 'global'."]),
 }
 
 MIT = """MIT License
