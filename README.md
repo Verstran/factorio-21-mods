@@ -1,5 +1,7 @@
 # Factorio 2.1 – Mod-Ports
 
+Dies sind Factorio Mods die am 29.11.2026 noch nicht auf 2.1 geupdatet wurden
+
 11 Mods, die unter Factorio 2.1 nicht mehr geladen haben, portiert auf 2.1 inklusive Bugfixes.
 
 ## Aufbau
