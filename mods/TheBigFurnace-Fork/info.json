@@ -4,6 +4,6 @@
   "title": "The Big Furnace (Fork for 2.0)",
   "author": "DellAquila, kuxynator, forked by Sanovskiy",
   "description": "A fork of The Big Furnace by DellAquila and kuxynator, updated for Factorio 2.0. Features a massive furnace for high-volume plate production. Changes include fixed animations, sprite alignment, and compatibility with Factorio 2.0. Original mod: https://mods.factorio.com/mod/TheBigFurnace",
-  "factorio_version": "2.0",
+  "factorio_version": "2.1",
   "dependencies": ["base >= 2.0.0"]
 }
