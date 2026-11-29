@@ -1,0 +1,21 @@
+{
+  "name": "FasterRoboportChargingUpdated",
+  "version": "0.5.0",
+  "title": "Faster Roboport Charging Updated",
+  "description": "Configurable roboport charging speed, idle usage, logistic and construction radius, and drone battery capacity. Default roboport charging boosted to 40MW. All settings adjustable via mod options (restart required).",
+  "author": "subkek (forked from Anthrazz)",
+  "homepage": "https://github.com/sub-kek/factorio-FasterDroneCharging",
+  "license": "Unlicense",
+  "dependencies": ["base"],
+  "factorio_version": "2.0",
+  "tags": [
+    "logistics",
+    "robots",
+    "roboport",
+    "charging",
+    "energy",
+    "customization",
+    "settings",
+    "megabase"
+  ]
+}

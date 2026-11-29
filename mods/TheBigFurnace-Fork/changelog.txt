@@ -1,0 +1,13 @@
+---------------------------------------------------------------------------------------------------
+Version 0.2.0 (Fork for 2.0)
+    Date: 2025-06-08
+    Changes:
+        - Updated for Factorio 2.0 compatibility.
+        - Fixed sprite animations for electric-furnace-heater, propeller-1, and propeller-2.
+        - Removed built-in loaders.
+        - Adjusted sprite shifts for proper alignment.
+		
+Version 0.2.0 (Fork for 2.0)
+    Date: 2025-06-08
+	Changes:
+        - Fixed settings

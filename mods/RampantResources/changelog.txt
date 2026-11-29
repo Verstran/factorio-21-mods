@@ -1,0 +1,48 @@
+Version: 1.3.0
+Date: 31. 05. 2025
+  Bugfixes:
+    - Updated for factorio 2.0
+
+---------------------------------------------------------------------------------------------------
+Version: 1.2.1
+Date: 21. 04. 2022
+  Tweaks:
+    - Changed license to GPLv3
+
+---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 27. 12. 2021
+  Improvements:
+    - Added check for mods adding `.exclude_from_rampant_resources` to resources that should be excluded from being infinite. (For Modders)
+
+---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+Date: 11. 2. 2021
+  Improvements:
+    - Mod settings are now checked against existing values for if to reprocessing surfaces
+  Tweaks:
+    - Processing happens on every tick now as opposed to every 5th tick
+
+---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+Date: 27. 2. 2021
+  Bugfixes:
+    - Resources refreshing on mod changes
+
+---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 27. 2. 2021
+  Tweaks:
+    - Increased chunk processing frequency
+
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 4. 12. 2020
+  Bugfixes:
+    - Updated for factorio 1.1
+
+---------------------------------------------------------------------------------------------------
+Version: 0.18.1
+Date: 13. 2. 2020
+  Features:
+    - Changes any non-infinite resource into an infinite resource with reasonable yields and depletion

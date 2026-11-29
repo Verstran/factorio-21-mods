@@ -1,0 +1,35 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.0.5
+Date: 2025-08-22
+
+  Changes:
+    - Energy source heat stats set to match heat-exchanger.
+    - Required tungsten plate in recipe and technology.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+Date: 2025-02-19
+
+  Changes:
+    - Set hard dependency on finely-crafted-graphics.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+Date: 2025-02-19
+
+  Changes:
+    - Removed unneeded space-age dependency.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+Date: 2025-02-19
+
+  Changes:
+    - Fixed sorting order.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.0.1
+Date: 2025-02-18
+
+  Changes:
+    - Added big heat furnace.
