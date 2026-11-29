@@ -4,7 +4,7 @@
 	"title": "Belt Counter 2.0",
 	"author": "PyroFire",
 	"description": "Factorio but you don't need math anymore. Updated by Alphakilo",
-	"factorio_version": "2.0",
+	"factorio_version": "2.1",
 	"dependencies": [
 		"base >= 2.0.13"
 	],

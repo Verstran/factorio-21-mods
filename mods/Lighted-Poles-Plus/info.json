@@ -6,7 +6,7 @@
   "contact": "https://forums.factorio.com/memberlist.php?mode=viewprofile&u=21729",
   "homepage": "",
   "description": "Adds copies of electric poles, including modded ones, with integrated lamps.",
-  "factorio_version": "2.0",
+  "factorio_version": "2.1",
   "dependencies": [
     "base >= 2.0",
     "flib >= 0.15.0",
