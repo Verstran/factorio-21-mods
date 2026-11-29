@@ -32,47 +32,49 @@ local function snap_loader_to_target(loader, entity, event)
     -- log("loader: "..loader.name.." position: "..loader.position.x..","..loader.position.y.."    direction: "..loader.direction.." "..loader.loader_type)
 
     -- loader facing
-    -- north 0: Loader 0 output or 4 input
-    -- east    2: Loader 2 output or 6 input
-    -- south 4: Loader 4 output or 0 input
-    -- west    6: Loader 6 output or 2 input
+    -- (Factorio 2.0+: 16 directions -> north 0, east 4, south 8, west 12)
+    -- north: Loader N output or S input
+    -- east : Loader E output or W input
+    -- south: Loader S output or N input
+    -- west : Loader W output or E input
+    local N, E, S, W = defines.direction.north, defines.direction.east, defines.direction.south, defines.direction.west
 
     local direction = loader.direction
     local loader_type = loader.loader_type
 
-    if loader.direction == 0 or loader.direction == 4 then -- loader and entity are aligned vertically
+    if loader.direction == N or loader.direction == S then -- loader and entity are aligned vertically
         if loader.position.y > entity.position.y then
-            if entity.direction == 4 then
-                direction = 4
+            if entity.direction == S then
+                direction = S
                 loader_type = "input"
             else
-                direction = 0
+                direction = N
                 loader_type = "output"
             end
         elseif loader.position.y < entity.position.y then
-            if entity.direction == 0 then
-                direction = 0
+            if entity.direction == N then
+                direction = N
                 loader_type = "input"
             else
-                direction = 4
+                direction = S
                 loader_type = "output"
             end
         end
     else -- loader and entity are aligned horizontally
         if loader.position.x > entity.position.x then
-            if entity.direction == 2 then
-                direction = 2
+            if entity.direction == E then
+                direction = E
                 loader_type = "input"
             else
-                direction = 6
+                direction = W
                 loader_type = "output"
             end
         elseif loader.position.x < entity.position.x then
-            if entity.direction == 6 then
-                direction = 6
+            if entity.direction == W then
+                direction = W
                 loader_type = "input"
             else
-                direction = 2
+                direction = E
                 loader_type = "output"
             end
         end
@@ -101,7 +103,7 @@ end
 local function find_entity_by_loader(loader)
     local lbox = loader.prototype.selection_box
     local check
-    if loader.direction == 0 or loader.direction == 4 then
+    if loader.direction == defines.direction.north or loader.direction == defines.direction.south then
         check = {
             {loader.position.x -.4, loader.position.y + lbox.left_top.y -1},
             {loader.position.x +.4, loader.position.y + lbox.right_bottom.y +1}
@@ -117,7 +119,7 @@ end
 
 -- called when entity was rotated or non loader was built
 function snapping.check_for_loaders(event, supported_loader_names)
-    local entity = event.created_entity or event.entity
+    local entity = event.entity
     if snapTypes[entity.type] then
         local loaders = find_loader_by_entity(entity, supported_loader_names)
         for _, loader in pairs(loaders) do
@@ -130,12 +132,13 @@ function snapping.check_for_loaders(event, supported_loader_names)
         end
 
         -- also scan other exit of underground belt
-        if entity.type == "underground-belt" and entity.neighbours then
-            local loaders = find_loader_by_entity(entity.neighbours, supported_loader_names)
+        local partner = entity.type == "underground-belt" and entity.underground_belt_neighbour -- 2.1: was entity.neighbours
+        if partner then
+            local loaders = find_loader_by_entity(partner, supported_loader_names)
             for _, loader in pairs(loaders) do
             local entities = find_entity_by_loader(loader)
                 for _, ent in pairs(entities) do
-                    if ent == entity.neighbours and ent ~= loader and snapTypes[ent.type] then
+                    if ent == partner and ent ~= loader and snapTypes[ent.type] then
                         snap_loader_to_target(loader, ent, event)
                     end
                 end

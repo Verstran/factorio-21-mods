@@ -1,5 +1,5 @@
 -- mod must either not use event filters, or be prepared to receive unfiltered events
--- mod must handle having an empty `global` in on_load or have it transplanted to `level.__modloader[modname]`
+-- mod must handle having an empty `storage` (formerly `global`) in on_load or have it transplanted to `level.__modloader[modname]`
 
 -- you can't *call* remote at file load time, but you can check if an interface exists
 -- but there's not really anything useful to call for later either
@@ -131,8 +131,8 @@ function modloader.load(modname)
   },{
     __debugline = "<modloader _ENV for "..modname..">",
     __index = function(t,k)
-      if k == "global" then
-        local global = env.global
+      if k == "global" or k == "storage" then -- 2.0+: persistent table is `storage`
+        local global = env.storage or env.global
         local mods = global.__modloader
         if not mods then
           mods = {}
@@ -149,8 +149,8 @@ function modloader.load(modname)
       end
     end,
     __newindex = function(t,k,v)
-      if k == "global" then
-        local global = env.global
+      if k == "global" or k == "storage" then -- 2.0+: persistent table is `storage`
+        local global = env.storage or env.global
         local mods = global.__modloader
         if not mods then
           mods = {}

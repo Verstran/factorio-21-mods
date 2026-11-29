@@ -30,7 +30,7 @@ local function Pole_Created(event)
       -- log("placing hidden lamp for "..entity.name.." at "..entity.position.x..","..entity.position.y )
       local lamp = entity.surface.create_entity{name = storage.pole_lamp_dict[entity.name], position = entity.position, force = entity.force}
       lamp.destructible = false
-      lamp.minable = false
+      lamp.minable_flag = false -- 2.1: LuaEntity::minable is read-only, use minable_flag
     end
   end
 end
@@ -139,7 +139,7 @@ local function rebuild_lamps()
       local lamp = pole.surface.create_entity{name = pole.name.."-lamp", position = pole.position, force = pole.force}
       if lamp then
         lamp.destructible = false
-        lamp.minable = false
+        lamp.minable_flag = false -- 2.1: LuaEntity::minable is read-only, use minable_flag
       else
         game.print("[LEP+] Error creating lamp for pole "..tostring(pole.name).." on surface "..tostring(surface.name) )
       end

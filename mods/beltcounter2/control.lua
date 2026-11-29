@@ -1,26 +1,12 @@
 -- control.lua
+-- Factorio 2.0+ renamed the persistent table `global` to `storage`. This lib still writes to `global`,
+-- which was a plain (non-saved) Lua table, so all counters were lost after loading a save.
+-- Point `global` at `storage` so the data is actually saved.
+global = storage
 require("lib/lib")
 
--- Ensure globals (and cache) exist on load
-script.on_load(function()
-  global           = global or {}
-  global.belt_units = global.belt_units or {}
-  global._lib      = global._lib or { cache = {} }
-end)
-
--- Initialize on new game
-script.on_init(function()
-  global           = global or {}
-  global._lib      = global._lib or { cache = {} }
-  global.belt_units = {}
-end)
-
--- Handle mod configuration/updates
-script.on_configuration_changed(function(event)
-  global           = global or {}
-  global._lib      = global._lib or { cache = {} }
-  global.belt_units = global.belt_units or {}
-end)
+-- Note: on_init / on_load / on_configuration_changed are registered by lib.lua() (events.inject) below.
+-- storage must not be modified in on_load.
 
 local belt = {}
 
@@ -138,6 +124,17 @@ local function ReadBelts()
   cache.entcall("beltcounters", "update")
 end
 events.on_tick(1, 0, "BeltReader", ReadBelts)
+
+-- Re-register already built belt counters (e.g. saves made with the old version where nothing was persisted)
+local function rescan_beltcounters()
+  for _, surface in pairs(game.surfaces) do
+    for _, e in pairs(surface.find_entities_filtered{name = "belt-arithmetic-combinator"}) do
+      if e.valid then belt.create(e) end
+    end
+  end
+end
+events.on_init(rescan_beltcounters)
+events.on_migrate(rescan_beltcounters)
 
 -- Run any lib.lua setup
 lib.lua()

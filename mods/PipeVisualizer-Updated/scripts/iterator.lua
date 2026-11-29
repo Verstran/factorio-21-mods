@@ -1,5 +1,6 @@
 local flib_math = require("__flib__.math")
 local flib_queue = require("__flib__.queue")
+local fluid_compat = require("scripts.fluid-compat")
 
 local entity_data = require("scripts.entity-data")
 local renderer = require("scripts.renderer")
@@ -99,10 +100,9 @@ local function request(entity, player_index, in_overlay, from_hover)
 
   from_hover = from_hover or false
 
-  local fluidbox = entity.fluidbox
   local should_iterate = false
-  for fluidbox_index = 1, #fluidbox do
-    local fluid_segment_id = fluidbox.get_fluid_segment_id(fluidbox_index) or "none"
+  for fluidbox_index = 1, fluid_compat.count(entity) do
+    local fluid_segment_id = fluid_compat.segment_id(entity, fluidbox_index) or "none"
     local system = self.systems[fluid_segment_id]
     if (not fluid_segment_id == "none") and system and not in_overlay then
       goto continue
@@ -119,14 +119,14 @@ local function request(entity, player_index, in_overlay, from_hover)
           order = self.next_color_index
         end
       else
-        if (not fluid_segment_id == "none") then
-          local contents = fluidbox.get_fluid_segment_contents(fluidbox_index)
+        if fluid_segment_id ~= "none" then -- was `(not x == "none")`, which is always false
+          local contents = fluid_compat.segment_contents(entity, fluidbox_index)
           if contents and next(contents) then
             color = storage.fluid_colors[next(contents)]
             order = storage.fluid_order[next(contents)]
           end
         else
-          local contents = fluidbox[fluidbox_index]
+          local contents = fluid_compat.get(entity, fluidbox_index)
           if contents and contents.name then
             color = storage.fluid_colors[contents.name]
             order = storage.fluid_order[contents.name]
@@ -313,10 +313,9 @@ local function request_or_clear(entity, player_index)
   if request(entity, player_index, false) then
     return
   end
-  local fluidbox = entity.fluidbox
-  for fluidbox_index = 1, #fluidbox do
+  for fluidbox_index = 1, fluid_compat.count(entity) do
     --- @cast fluidbox_index uint
-    local id = fluidbox.get_fluid_segment_id(fluidbox_index) or "none"
+    local id = fluid_compat.segment_id(entity, fluidbox_index) or "none"
     if id and it.systems[id] then
       clear_system(it, id)
     end

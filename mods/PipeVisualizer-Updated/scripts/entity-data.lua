@@ -1,4 +1,5 @@
 local renderer = require("scripts.renderer")
+local fluid_compat = require("scripts.fluid-compat")
 
 --- @class EntityData
 --- @field connections table<FluidSystemID, PipeConnectionExt[]>
@@ -6,7 +7,6 @@ local renderer = require("scripts.renderer")
 --- @field shape LuaRenderObject?
 --- @field mapshape LuaRenderObject?
 --- @field entity LuaEntity
---- @field fluidbox LuaFluidBox
 --- @field unit_number UnitNumber
 
 --- @class PipeConnectionExt: PipeConnection
@@ -59,18 +59,17 @@ function entity_data.create(iterator, entity)
     connection_objects = {},
     connections = {},
     entity = entity,
-    fluidbox = entity.fluidbox,
     unit_number = unit_number,
   }
 
-  for i = 1, #data.fluidbox do
+  for i = 1, fluid_compat.count(entity) do
     --- @cast i uint
-    local id = data.fluidbox.get_fluid_segment_id(i)
+    local id = fluid_compat.segment_id(entity, i)
     if not id then
       goto continue
     end
     --- @type PipeConnectionExt
-    local connections = data.fluidbox.get_pipe_connections(i)
+    local connections = fluid_compat.connections(entity, i)
     for _, connection in pairs(connections) do
       connection.direction = get_cardinal_direction(connection)
       connection.shape_position = {
@@ -78,7 +77,7 @@ function entity_data.create(iterator, entity)
         y = connection.position.y + (connection.target_position.y - connection.position.y) / 2,
       }
       if connection.target then
-        connection.target_owner = connection.target.owner
+        connection.target_owner = connection.target -- 2.1: target is the LuaEntity itself
       end
     end
     data.connections[id] = connections

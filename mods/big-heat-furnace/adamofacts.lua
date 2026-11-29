@@ -724,7 +724,7 @@ Adamo.prototype = {
 					local hydrofluoric_acid_recipe = {
 						type = "recipe",
 						name = "adamo-chemical-hydrofluoric-acid",
-						category = "chemistry",
+						categories = {"chemistry"},
 						subgroup = "fluid-recipes",
 						enabled = false,
 						energy_required = 1, -- same as sulfuric-acid
@@ -836,7 +836,7 @@ Adamo.prototype = {
 			local fuel_value = Adamo.string.filter(fuel_value)
 			if not fluid or not fuel_value then return nil end
 			local fueltype = Adamo.string.filter(fueltype)
-			fluid.fuel_category = fueltype
+			fluid.fuel_categories = fueltype and {fueltype} or nil -- 2.1: fuel_categories
 			fluid.fuel_value = fuel_value
 			return fluid
 		end,
@@ -848,7 +848,7 @@ Adamo.prototype = {
 				return nil
 			end
 			local sulfur_fueltype = "sulfur"
-			sulfur.fuel_category = sulfur_fueltype
+			sulfur.fuel_categories = {sulfur_fueltype} -- 2.1: fuel_categories
 			sulfur.fuel_emissions_multiplier = 12
 			sulfur.fuel_value = Adamo.fuel.values.sulfur
 			sulfur.fuel_acceleration_multiplier = 0.4
@@ -1611,6 +1611,7 @@ Adamo.recipe = {
 		category = function(recipe)
 			local recipe = Adamo.recipe.resolve(recipe)
 			if not recipe then return false end
+			if recipe.categories and recipe.categories[1] then return recipe.categories[1] end -- 2.1: categories
 			if recipe.category then return recipe.category end
 			return "crafting"
 		end,

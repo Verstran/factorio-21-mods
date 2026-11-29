@@ -2,6 +2,7 @@ local flib_bounding_box = require("__flib__.bounding-box")
 local flib_math = require("__flib__.math")
 local flib_position = require("__flib__.position")
 local flib_queue = require("__flib__.queue")
+local fluid_compat = require("scripts.fluid-compat")
 
 --- @alias RenderObjectID uint64
 
@@ -248,9 +249,9 @@ function renderer.draw(it, entity_data)
   if entity_data.shape then
     local sett = settings.get_player_settings(it.player_index)
     if sett["pv-color-pumps"].value and not found_connections then
-      local fluidbox = entity_data.fluidbox
-      if #fluidbox == 1 then
-        shape_fluid_system = it.systems[fluidbox.get_fluid_segment_id(1) or "none"] or default_fluid_system
+      local entity = entity_data.entity
+      if entity.valid and fluid_compat.count(entity) == 1 then
+        shape_fluid_system = it.systems[fluid_compat.segment_id(entity, 1) or "none"] or default_fluid_system
       end
     end
     entity_data.shape.color = shape_fluid_system.color
@@ -261,9 +262,9 @@ function renderer.draw(it, entity_data)
   if entity_data.mapshape then
     local sett = settings.get_player_settings(it.player_index)
     if sett["pv-color-pumps"].value and not found_connections then
-      local fluidbox = entity_data.fluidbox
-      if #fluidbox == 1 then
-        shape_fluid_system = it.systems[fluidbox.get_fluid_segment_id(1) or "none"] or default_fluid_system
+      local entity = entity_data.entity
+      if entity.valid and fluid_compat.count(entity) == 1 then
+        shape_fluid_system = it.systems[fluid_compat.segment_id(entity, 1) or "none"] or default_fluid_system
       end
     end
     entity_data.mapshape.color = shape_fluid_system.color

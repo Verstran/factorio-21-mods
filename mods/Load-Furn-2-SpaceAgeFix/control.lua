@@ -163,7 +163,7 @@ local function find_loader(wagon, ent)
         }
         storage.wagons[w_num].loaders[l_num] = {
           loader = loader,
-          direction = 6,
+          direction = defines.direction.west,
           [1] = loader.get_transport_line(1),
           [2] = loader.get_transport_line(2)
         }
@@ -180,7 +180,7 @@ local function find_loader(wagon, ent)
         }
         storage.wagons[w_num].loaders[l_num] = {
           loader = loader,
-          direction = 2,
+          direction = defines.direction.east,
           [1] = loader.get_transport_line(1),
           [2] = loader.get_transport_line(2)
         }
@@ -198,7 +198,7 @@ local function find_loader(wagon, ent)
         }
         storage.wagons[w_num].loaders[l_num] = {
           loader = loader,
-          direction = 0,
+          direction = defines.direction.north,
           [1] = loader.get_transport_line(1),
           [2] = loader.get_transport_line(2)
         }
@@ -215,7 +215,7 @@ local function find_loader(wagon, ent)
         }
         storage.wagons[w_num].loaders[l_num] = {
           loader = loader,
-          direction = 4,
+          direction = defines.direction.south,
           [1] = loader.get_transport_line(1),
           [2] = loader.get_transport_line(2)
         }
@@ -225,18 +225,20 @@ local function find_loader(wagon, ent)
   end
 end
 
+-- Factorio 2.0+ uses 16 directions: north=0, east=4, south=8, west=12
+local N, E, S, W = defines.direction.north, defines.direction.east, defines.direction.south, defines.direction.west
 local active_directions = {
   output = {
-    [0] = 0,
-    [2] = 2,
-    [4] = 4,
-    [6] = 6
+    [N] = N,
+    [E] = E,
+    [S] = S,
+    [W] = W
   },
   input = {
-    [0] = 4,
-    [2] = 6,
-    [4] = 0,
-    [6] = 2
+    [N] = S,
+    [E] = W,
+    [S] = N,
+    [W] = E
   }
 }
 local function loader_active(loader_data)
@@ -432,4 +434,19 @@ script.on_init(function()
   end
   init_events()
   end)
+
+-- 2.1 port: wagon/loader directions were stored with the old 8-direction numbering (0/2/4/6).
+-- Rebuild the cache on any mod/game version change so existing saves pick up the new values.
+script.on_configuration_changed(function()
+  storage.wagons = {}
+  storage.loader_wagon_map = {}
+  if use_train ~= "disabled" then
+    for _, surface in pairs(game.surfaces) do
+      for _, wagon in pairs(surface.find_entities_filtered{type = "cargo-wagon"}) do
+        find_loader(wagon)
+      end
+    end
+  end
+  init_events()
+end)
 end

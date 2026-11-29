@@ -4,7 +4,7 @@ data:extend({
     {
         type = "recipe",
         name = "big-steel-plate",
-        category = "big-smelting",
+        categories = {"big-smelting"},
         icons = {{ icon = "__base__/graphics/icons/steel-plate.png", icon_size = 64 }},
         enabled = false,
         energy_required = 17.5,
@@ -16,7 +16,7 @@ data:extend({
     {
         type = "recipe",
         name = "big-copper-plate",
-        category = "big-smelting",
+        categories = {"big-smelting"},
         icons = {{ icon = "__base__/graphics/icons/copper-plate.png", icon_size = 64 }},
         energy_required = 3.5,
         ingredients = {{type = "item", name = "copper-ore", amount = 50}},
@@ -28,7 +28,7 @@ data:extend({
     {
         type = "recipe",
         name = "big-iron-plate",
-        category = "big-smelting",
+        categories = {"big-smelting"},
         icons = {{ icon = "__base__/graphics/icons/iron-plate.png", icon_size = 64 }},
         energy_required = 3.5,
         ingredients = {{type = "item", name = "iron-ore", amount = 50}},
@@ -40,7 +40,7 @@ data:extend({
     {
         type = "recipe",
         name = "big-stone-brick",
-        category = "big-smelting",
+        categories = {"big-smelting"},
         icons = {{ icon = "__base__/graphics/icons/stone-brick.png", icon_size = 64 }},
         energy_required = 3.5,
         ingredients = {{type = "item", name = "stone", amount = 50}},

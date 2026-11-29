@@ -52,7 +52,7 @@ function is_entity(x) return (x.valid~=nil) end
 
 
 entity={}
-function entity.protect(e,min,des) if(min~=nil)then e.minable=min end if(des~=nil)then e.destructible=des end return e end
+function entity.protect(e,min,des) if(min~=nil)then e.minable_flag=min end if(des~=nil)then e.destructible=des end return e end
 function entity.spawn(f,n,pos,dir,t) t=t or {} local tx=t or {} tx.name=n tx.position={vector.getx(pos),vector.gety(pos)} tx.direction=dir tx.player=(t.player or game.players[1])
 	tx.force=t.force or game.forces.player
 	tx.raise_built=true --(t.raise_built~=nil and t.raise_built or true)
@@ -102,7 +102,7 @@ function entity.ShiftContainer(a,b) -- Shift contents from a to b
 	for k,v in pairs(ac.get_contents())do local t={name=k,count=v} local c=bc.insert(t) if(c>0)then ac.remove({name=k,count=c}) end end
 end
 
-function entity.GetFluidTemperature(v) local fb=v.fluidbox if(fb and fb[1])then return fb[1].temperature end return 15 end
+function entity.GetFluidTemperature(v) local f=v.fluids_count and v.fluids_count>0 and v.get_fluid(1) if(f)then return f.temperature end return 15 end -- 2.1: LuaFluidBox removed
 
 function entity.BalanceFluidPair(a,b)
 	local af,bf=a.get_fluid_contents(),b.get_fluid_contents() local aff,afv=table.First(af) local bff,bfv=table.First(bf) afv=afv or 0 bfv=bfv or 0
@@ -118,9 +118,9 @@ function entity.ShiftFluid(a,b)
 	if((not aff and not bff) or (aff and bff and aff~=bff) or (afv<1 and bfv<1))then return end
 	if(aff=="steam")then
 		local temp=15 local at=entity.GetFluidTemperature(a) local bt=entity.GetFluidTemperature(b) temp=math.max(at,bt)
-		local c=b.insert_fluid({name=aff,amount=afv,temperature=temp}) if(c>0)then a.remove_fluid{name=aff,amount=c} end
+		local c=b.insert_fluid({name=aff,amount=afv,temperature=temp}) if(c>0)then a.extract_fluid{name=aff,amount=c} end
 	elseif(aff)then
-		local c=b.insert_fluid({name=aff,amount=afv}) if(c>0)then a.remove_fluid{name=aff,amount=c} end
+		local c=b.insert_fluid({name=aff,amount=afv}) if(c>0)then a.extract_fluid{name=aff,amount=c} end
 	end
 end
 
@@ -265,9 +265,9 @@ function events.on_load(f) table.insert(events.loadfuncs,f) end
 function events.on_init(f) table.insert(events.initfuncs,f) end
 function events.on_migrate(f) table.insert(events.migratefuncs,f) end
 events.on_config=events.on_migrate events.on_configration_changed=events.on_migrate -- aliases
-function events.raise_load() cache.load() for k,v in ipairs(events.loadfuncs)do v() end if(lib.PLANETORIO)then lib.planets.lua() end end
-function events.raise_init() cache.init() for k,v in ipairs(events.initfuncs)do v() end if(lib.PLANETORIO)then lib.planets.lua() end end
-function events.raise_migrate(ev) cache.migrate(ev) for k,v in ipairs(events.migratefuncs)do v(ev or {}) end if(lib.PLANETORIO)then lib.planets.lua() end end
+function events.raise_load() global=storage cache.load() for k,v in ipairs(events.loadfuncs)do v() end if(lib.PLANETORIO)then lib.planets.lua() end end
+function events.raise_init() global=storage cache.init() for k,v in ipairs(events.initfuncs)do v() end if(lib.PLANETORIO)then lib.planets.lua() end end
+function events.raise_migrate(ev) global=storage cache.migrate(ev) for k,v in ipairs(events.migratefuncs)do v(ev or {}) end if(lib.PLANETORIO)then lib.planets.lua() end end
 
 function events.on_tick(rate,offset,fnm,func)
 	local r=events.tickers[rate] or {} events.tickers[rate]=r local o=r[offset] or {} r[offset]=o o[fnm]=func

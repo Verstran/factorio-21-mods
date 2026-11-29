@@ -170,6 +170,21 @@ local function onTick()
 end
 
 local function onInit()
+  -- 2.1 fork: take over the data of the original mod (info.json "migrates_from"),
+  -- so resource amounts on existing maps are not re-rolled when switching to this fork.
+  local migrated = storage._migrated and storage._migrated["RampantResources"]
+  if migrated and migrated.world and migrated.queries then
+    storage.world = migrated.world
+    storage.pendingChunks = migrated.pendingChunks or {}
+    storage.queries = migrated.queries
+    storage._migrated["RampantResources"] = nil
+    world = storage.world
+    pendingChunks = storage.pendingChunks
+    queries = storage.queries
+    onConfigChanged()
+    return
+  end
+
   storage.world = {}
   storage.pendingChunks = {}
   storage.queries = {}
