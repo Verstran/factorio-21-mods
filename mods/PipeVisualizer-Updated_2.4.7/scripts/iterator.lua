@@ -1,5 +1,5 @@
-local flib_math = require("__flib__.math")
-local flib_queue = require("__flib__.queue")
+local flib_math = require("scripts.flib.math")
+local flib_queue = require("scripts.flib.queue")
 local fluid_compat = require("scripts.fluid-compat")
 
 local entity_data = require("scripts.entity-data")

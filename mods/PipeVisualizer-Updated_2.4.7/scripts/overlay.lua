@@ -1,7 +1,7 @@
-local flib_bounding_box = require("__flib__.bounding-box")
-local flib_math = require("__flib__.math")
-local flib_position = require("__flib__.position")
-local flib_table = require("__flib__.table")
+local flib_bounding_box = require("scripts.flib.bounding-box")
+local flib_math = require("scripts.flib.math")
+local flib_position = require("scripts.flib.position")
+local flib_table = require("scripts.flib.table")
 
 local iterator = require("scripts.iterator")
 

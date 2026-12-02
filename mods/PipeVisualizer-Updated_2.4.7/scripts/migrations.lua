@@ -1,4 +1,4 @@
-local flib_migration = require("__flib__.migration")
+local flib_migration = require("scripts.flib.migration")
 local mod_gui = require("__core__.lualib.mod-gui")
 
 local mouseover = require("scripts.mouseover")

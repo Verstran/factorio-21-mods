@@ -28,8 +28,9 @@ MODS = {
         "Fixed: loader snapping and train loading used the old 8-direction values (0/2/4/6) and only worked facing north since Factorio 2.0.",
         "Fixed: underground belt snapping used the removed LuaEntity::neighbours (now underground_belt_neighbour).",
     ], {"author_lic": "fartdog, LightningMaster"}),
-    "PipeVisualizer-Updated": ("2.4.6", "MIT", [
+    "PipeVisualizer-Updated": ("2.4.7", "MIT", [
         "Updated for Factorio 2.1.",
+        "Fixed: crash on load with the flib release for Factorio 2.1 (module __flib__.migration not found). The few flib modules used are now embedded; flib is no longer required.",
         "Fixed: LuaFluidBox was removed in 2.1; all fluid access now uses the new LuaEntity fluid methods.",
         "Fixed: PipeConnection::target is now the LuaEntity itself.",
         "Fixed: color-by-fluid never used the fluid segment contents (operator precedence bug).",
@@ -148,8 +149,19 @@ def zip_mod(folder, zipname):
                 z.write(full, arc)
 
 
+def find_src(name):
+    """Source folder of a mod by its info.json name (folders are named <name>_<version>)."""
+    for d in sorted(os.listdir(WORK)):
+        p = os.path.join(WORK, d, "info.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8-sig") as f:
+                if json.load(f).get("name") == name:
+                    return os.path.join(WORK, d)
+    raise SystemExit(f"mod source not found: {name}")
+
+
 def build_one(old, version, notes, extra, rename=True):
-    src = os.path.join(WORK, old)
+    src = find_src(old)
     with open(os.path.join(src, "info.json"), encoding="utf-8-sig") as f:
         info = json.load(f)
     name = new_name(old) if rename else old
