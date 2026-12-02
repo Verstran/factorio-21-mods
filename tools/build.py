@@ -13,54 +13,80 @@ TEXT_EXT = {".lua", ".json", ".cfg", ".md", ".txt"}
 MODS = {
     "Electric Furnaces": ("2.5.4", "MIT", [
         "Updated for Factorio 2.1.",
-    ], {"author_lic": "GotLag"}),
+    ], {"category": "content", "author_lic": "GotLag"}),
     "FasterRoboportChargingUpdated": ("0.5.2", "Unlicense", [
         "Updated for Factorio 2.1.",
-    ], {}),
+    ], {"category": "tweaks"}),
     "Lighted-Poles-Plus": ("2.0.6", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: hidden lamps used the removed write access to LuaEntity::minable (now minable_flag).",
-    ], {}),
+    ], {"category": "content"}),
     "Load-Furn-2-SpaceAgeFix": ("0.2.15", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: recipes used RecipePrototype::category, which 2.1 ignores (furnace recipes, wood->coal and steel recipe were in the wrong category).",
         "Fixed: legacy mode did not detect vanilla recipes because of the new 'categories' array.",
         "Fixed: loader snapping and train loading used the old 8-direction values (0/2/4/6) and only worked facing north since Factorio 2.0.",
         "Fixed: underground belt snapping used the removed LuaEntity::neighbours (now underground_belt_neighbour).",
-    ], {"author_lic": "fartdog, LightningMaster"}),
+    ], {"category": "content", "author_lic": "fartdog, LightningMaster"}),
     "PipeVisualizer-Updated": ("2.4.7", "MIT", [
         "Updated for Factorio 2.1.",
         "Fixed: crash on load with the flib release for Factorio 2.1 (module __flib__.migration not found). The few flib modules used are now embedded; flib is no longer required.",
         "Fixed: LuaFluidBox was removed in 2.1; all fluid access now uses the new LuaEntity fluid methods.",
         "Fixed: PipeConnection::target is now the LuaEntity itself.",
         "Fixed: color-by-fluid never used the fluid segment contents (operator precedence bug).",
-    ], {}),
+    ], {"category": "utilities"}),
     "RampantResources": ("1.3.2", "GPLv3", [
         "Updated for Factorio 2.1.",
         "Takes over the saved data of the original RampantResources mod (migrates_from), so resource amounts are not re-rolled.",
-    ], {"migrates_from": True}),
+    ], {"category": "tweaks", "migrates_from": True}),
     "TheBigFurnace-Fork": ("0.2.3", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: recipes used RecipePrototype::category, which 2.1 ignores (big smelting recipes could be crafted in assemblers/by hand).",
-    ], {}),
+    ], {"category": "content"}),
     "UltimateBeltsSpaceAge": ("1.3.2", "MIT", [
         "Updated for Factorio 2.1.",
-    ], {}),
+    ], {"category": "content"}),
     "beltcounter2": ("0.1.2", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: data was stored in 'global' (renamed to 'storage' in 2.0) and therefore never saved; belt counters stopped working after loading a save.",
         "Fixed: existing belt counters are re-registered on load/update.",
         "Fixed: removed LuaEntity APIs in library code (minable, fluidbox, remove_fluid).",
-    ], {}),
+    ], {"category": "content"}),
     "big-heat-furnace": ("0.0.7", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: library code used removed recipe 'category' / item 'fuel_category' fields.",
-    ], {}),
+    ], {"category": "content"}),
 }
 # kept under its original name (library other mods depend on by name), local use only
 LOCAL_ONLY = {
     "simhelper": ("1.1.9", ["Updated for Factorio 2.1.", "Fixed: modloader uses 'storage' instead of 'global'."]),
 }
+
+UNLICENSE = """This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org/>
+"""
 
 MIT = """MIT License
 
@@ -202,12 +228,16 @@ def build_one(old, version, notes, extra, rename=True):
             old_cl = "-" * 99 + "\n" + old_cl.lstrip()
         f.write(changelog_entry(version, notes) + old_cl)
 
-    # licence file for MIT mods that ship none
-    if rename and "author_lic" in extra:
-        has = any(n.lower().startswith(("license", "copying")) for n in os.listdir(folder))
-        if not has:
+    # licence file for mods that ship none (MIT needs the author, Unlicense is fixed text)
+    lic = MODS.get(old, (None, None))[1]
+    has = any(n.lower().startswith(("license", "copying")) for n in os.listdir(folder))
+    if rename and not has:
+        if lic == "MIT" and "author_lic" in extra:
             with open(os.path.join(folder, "LICENSE"), "w") as f:
                 f.write(MIT.format(who=extra["author_lic"]))
+        elif lic == "Unlicense":
+            with open(os.path.join(folder, "LICENSE"), "w") as f:
+                f.write(UNLICENSE)
 
     zname = os.path.join(DIST, f"{name}_{version}.zip")
     zip_mod(folder, zname)

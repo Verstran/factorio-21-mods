@@ -32,6 +32,9 @@ Keine Code-Änderung nötig, nur die Versionsangabe.
 - Bug: `if (not fluid_segment_id == "none")` war immer false (Operator-Präzedenz), daher wurde bei „color by fluid“ nie der
   Segment-Inhalt benutzt. Jetzt steht dort `~=`. Die gleiche Konstruktion in Zeile ~105 (Skip-Logik) ist bewusst unverändert,
   weil eine Korrektur dort das Iterationsverhalten ändern würde.
+- **2.4.7:** Absturz beim Laden im echten Spiel: `module __flib__.migration not found`. Die flib-Version für 2.1 enthält
+  dieses Modul nicht mehr. Die sechs benutzten flib-Module (`migration`, `math`, `queue`, `bounding-box`, `position`, `table`,
+  MIT-Lizenz) und `black.png` liegen jetzt in `scripts/flib/` bzw. `graphics/flib-black.png`. flib ist keine Abhängigkeit mehr.
 
 ## Lighted-Poles-Plus
 - `control.lua`: `lamp.minable = false` → `lamp.minable_flag = false` (Schreibzugriff auf `minable` wurde in 2.1 entfernt → Laufzeitfehler).

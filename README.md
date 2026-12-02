@@ -79,3 +79,36 @@ python3 tools/build.py         # baut die Upload-Zips nach dist/
 
 Prototyp-Namen (Gebäude, Items, Rezepte) und Setting-Namen sind unverändert, d. h. bestehende Spielstände
 und Mod-Einstellungen bleiben erhalten.
+
+## Mod-Portal: veröffentlichen und neue Versionen
+
+Die Upload-Versionen (`-21fix`) sind für das [Mod-Portal](https://mods.factorio.com) vorbereitet:
+Kategorie, Lizenz, Quellcode-Link und Beschreibung (mit Credits an die Originalautoren) stehen in `tools/build.py`
+bzw. werden von `tools/upload.py` erzeugt. `simhelper` wird nicht hochgeladen.
+
+**Einmalig:** Auf https://factorio.com/profile unter „API keys“ einen Schlüssel mit den Rechten
+„ModPortal: Upload Mods“, „ModPortal: Publish Mods“ und „ModPortal: Edit Mods“ anlegen.
+
+**Neue Version einer Mod veröffentlichen** (z. B. nach einem Bugfix):
+
+1. Code in `mods/<Modname>_<Version>/` ändern.
+2. In `tools/build.py` bei der Mod die Version um 1 erhöhen und eine Zeile zur Änderung in die Liste schreiben
+   (landet im Changelog und in der Portal-Beschreibung).
+3. Die Version auch in `mods/<Modname>_<Version>/info.json` erhöhen und den Ordner passend umbenennen.
+4. Testen und bauen:
+   ```bash
+   python3 tools/run.py && python3 tools/control_smoke.py && python3 tools/build.py
+   ```
+5. Probelauf, lädt nichts hoch und schreibt die Beschreibungen nach `dist/portal/`:
+   ```bash
+   python3 tools/upload.py
+   ```
+6. Hochladen (nur Mods, deren Version noch nicht auf dem Portal ist; einzelne Mod: Originalname als Argument):
+   ```bash
+   FACTORIO_API_KEY=<dein Schlüssel> python3 tools/upload.py --go
+   ```
+
+Neue Mods werden dabei angelegt, vorhandene bekommen ein neues Release. Spieler erhalten das Update dann
+automatisch über den Mod-Manager im Spiel. Den API-Schlüssel nie committen.
+
+Gibt es vom Originalautor eine 2.1-Version, sollte die Fork-Mod auf dem Portal als „deprecated“ markiert werden.
