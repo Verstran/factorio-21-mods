@@ -4,10 +4,25 @@ Dies sind Factorio Mods die am 29.11.2026 noch nicht auf 2.1 geupdatet wurden
 
 11 Mods, die unter Factorio 2.1 nicht mehr geladen haben, portiert auf 2.1 inklusive Bugfixes.
 
+## Download
+
+Die fertigen Mods gibt es unter [Releases](https://github.com/Verstran/factorio-21-mods/releases/latest):
+
+- `factorio-2.1-mods.zip` enthält alle 11 Mods auf einmal (entpacken, die einzelnen Zips in den Mods-Ordner legen)
+- oder jede Mod einzeln als `<Modname>-21fix_<Version>.zip`
+
+Die einzelnen Mod-Zips **nicht entpacken**, sondern so in den Factorio-Mods-Ordner legen:
+
+- Windows: `%APPDATA%\Factorio\mods`
+- Linux: `~/.factorio/mods`
+- macOS: `~/Library/Application Support/factorio/mods`
+
+Die Originalversionen der Mods vorher entfernen oder deaktivieren.
+
 ## Aufbau
 
 ```
-mods/      Quellcode aller 11 Mods (Originalnamen, so wie sie im Mod-Ordner liegen würden)
+mods/      Quellcode aller 11 Mods, Ordner im Factorio-Format <Modname>_<Version>
 tools/     Test- und Build-Skripte
 CHANGES.md Was pro Mod geändert wurde und warum
 ```
@@ -24,7 +39,7 @@ Alle Code-Änderungen ansehen:
 
 ```bash
 git diff HEAD~2 HEAD~1            # kompletter Diff Original -> 2.1
-git diff HEAD~2 HEAD~1 -- mods/beltcounter2   # nur eine Mod
+git diff HEAD~2 HEAD~1 -- mods/beltcounter2   # nur eine Mod (damaliger Ordnername)
 ```
 
 ## Tests (lokal)

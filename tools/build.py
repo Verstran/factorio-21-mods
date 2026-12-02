@@ -148,8 +148,19 @@ def zip_mod(folder, zipname):
                 z.write(full, arc)
 
 
+def find_src(name):
+    """Source folder of a mod by its info.json name (folders are named <name>_<version>)."""
+    for d in sorted(os.listdir(WORK)):
+        p = os.path.join(WORK, d, "info.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8-sig") as f:
+                if json.load(f).get("name") == name:
+                    return os.path.join(WORK, d)
+    raise SystemExit(f"mod source not found: {name}")
+
+
 def build_one(old, version, notes, extra, rename=True):
-    src = os.path.join(WORK, old)
+    src = find_src(old)
     with open(os.path.join(src, "info.json"), encoding="utf-8-sig") as f:
         info = json.load(f)
     name = new_name(old) if rename else old
