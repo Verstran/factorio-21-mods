@@ -5,7 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 FD = os.environ.get("FACTORIO_DATA", os.path.join(ROOT, "factorio-data"))
 L = lua52.LuaRuntime(); g = L.globals(); g.FD = FD
 L.execute(open(os.path.join(HERE, "ctl.lua")).read())
-mp = {"flib": os.path.join(ROOT, "deps", "flib"), "core": os.path.join(FD, "core")}
+# flib deliberately not provided: deps/flib (GitHub) is outdated, the 2.1 release differs; mods must not need it at runtime
+mp = {"core": os.path.join(FD, "core")}
 mods = os.path.join(ROOT, "mods")
 import json
 def modname(d):  # folders are named <name>_<version>; the real name is in info.json

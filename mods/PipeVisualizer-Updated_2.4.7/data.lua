@@ -91,7 +91,7 @@ data:extend({
   {
     type = "sprite",
     name = "pv-overlay-box",
-    filename = "__flib__/graphics/black.png",
+    filename = "__PipeVisualizer-Updated__/graphics/flib-black.png",
     size = 1,
     scale = 32,
     --draw_as_glow = true,

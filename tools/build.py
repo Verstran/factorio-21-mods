@@ -28,8 +28,9 @@ MODS = {
         "Fixed: loader snapping and train loading used the old 8-direction values (0/2/4/6) and only worked facing north since Factorio 2.0.",
         "Fixed: underground belt snapping used the removed LuaEntity::neighbours (now underground_belt_neighbour).",
     ], {"author_lic": "fartdog, LightningMaster"}),
-    "PipeVisualizer-Updated": ("2.4.6", "MIT", [
+    "PipeVisualizer-Updated": ("2.4.7", "MIT", [
         "Updated for Factorio 2.1.",
+        "Fixed: crash on load with the flib release for Factorio 2.1 (module __flib__.migration not found). The few flib modules used are now embedded; flib is no longer required.",
         "Fixed: LuaFluidBox was removed in 2.1; all fluid access now uses the new LuaEntity fluid methods.",
         "Fixed: PipeConnection::target is now the LuaEntity itself.",
         "Fixed: color-by-fluid never used the fluid segment contents (operator precedence bug).",
