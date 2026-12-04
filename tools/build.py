@@ -51,7 +51,7 @@ MODS = {
         "Fixed: data was stored in 'global' (renamed to 'storage' in 2.0) and therefore never saved; belt counters stopped working after loading a save.",
         "Fixed: existing belt counters are re-registered on load/update.",
         "Fixed: removed LuaEntity APIs in library code (minable, fluidbox, remove_fluid).",
-    ], {"category": "content"}),
+    ], {"category": "utilities"}),
     "big-heat-furnace": ("0.0.7", "Unlicense", [
         "Updated for Factorio 2.1.",
         "Fixed: library code used removed recipe 'category' / item 'fuel_category' fields.",

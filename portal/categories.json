@@ -1,0 +1,69 @@
+{
+  "Electric-Furnaces-21fix": {
+    "category": "content",
+    "tags": [
+      "manufacturing",
+      "power"
+    ]
+  },
+  "FasterRoboportChargingUpdated-21fix": {
+    "category": "tweaks",
+    "tags": [
+      "logistic-network",
+      "power"
+    ]
+  },
+  "Lighted-Poles-Plus-21fix": {
+    "category": "content",
+    "tags": [
+      "power"
+    ]
+  },
+  "Load-Furn-2-SpaceAgeFix-21fix": {
+    "category": "content",
+    "tags": [
+      "manufacturing",
+      "logistics",
+      "trains"
+    ]
+  },
+  "PipeVisualizer-Updated-21fix": {
+    "category": "utilities",
+    "tags": [
+      "fluids"
+    ]
+  },
+  "RampantResources-21fix": {
+    "category": "tweaks",
+    "tags": [
+      "mining"
+    ]
+  },
+  "TheBigFurnace-Fork-21fix": {
+    "category": "content",
+    "tags": [
+      "manufacturing"
+    ]
+  },
+  "UltimateBeltsSpaceAge-21fix": {
+    "category": "content",
+    "tags": [
+      "transportation",
+      "logistics"
+    ]
+  },
+  "beltcounter2-21fix": {
+    "category": "utilities",
+    "tags": [
+      "logistics",
+      "circuit-network"
+    ]
+  },
+  "big-heat-furnace-21fix": {
+    "category": "content",
+    "tags": [
+      "manufacturing",
+      "power"
+    ]
+  }
+}
