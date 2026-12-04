@@ -1,0 +1,12 @@
+{
+  "Electric-Furnaces-21fix": "Factorio 2.1 port of Electric Furnaces by GotLag: electric versions of the stone and steel furnaces, two electric furnace upgrades and an electric boiler.",
+  "FasterRoboportChargingUpdated-21fix": "Factorio 2.1 port of Faster Roboport Charging Updated: configurable roboport charging speed, idle usage, logistic/construction radius and robot battery capacity.",
+  "Lighted-Poles-Plus-21fix": "Factorio 2.1 port of Lighted Electric Poles +: copies of all electric poles (including modded ones) with integrated lamps.",
+  "Load-Furn-2-SpaceAgeFix-21fix": "Factorio 2.1 port of Advanced Furnaces 2 (Space Age Fix): 5 loader furnaces whose speed scales with belt speed. Includes fixes for recipe categories, loader snapping and train loading.",
+  "PipeVisualizer-Updated-21fix": "Factorio 2.1 port of Pipe Visualizer: visualize the layout and contents of pipe networks. Rewritten for the new 2.1 fluid API.",
+  "RampantResources-21fix": "Factorio 2.1 port of Rampant Resources by Veden: turns all non-infinite resources into infinite ones with configurable yield and depletion. Keeps your existing map data.",
+  "TheBigFurnace-Fork-21fix": "Factorio 2.1 port of The Big Furnace: a massive furnace for high-volume plate production. Fixes big smelting recipes being craftable in assemblers.",
+  "UltimateBeltsSpaceAge-21fix": "Factorio 2.1 port of Ultimate Belts Space Age: five additional belt tiers, up to 6× express belt speed.",
+  "beltcounter2-21fix": "Factorio 2.1 port of Belt Counter 2.0: measure items per second on belts – no math needed. Fixes counters stopping after loading a save.",
+  "big-heat-furnace-21fix": "Factorio 2.1 port of Big Heat Furnace by adamo: a big furnace powered by heat. Now with fewer coals."
+}

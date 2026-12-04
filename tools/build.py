@@ -186,6 +186,25 @@ def find_src(name):
     raise SystemExit(f"mod source not found: {name}")
 
 
+PORTAL = os.path.join(ROOT, "portal")
+
+
+def portal_summary(new):
+    """Hand-written mod portal summary from portal/summaries.json, if any."""
+    p = os.path.join(PORTAL, "summaries.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f).get(new)
+
+
+def portal_description(new):
+    """Hand-written mod portal description from portal/descriptions/<new>.md, if any."""
+    p = os.path.join(PORTAL, "descriptions", f"{new}.md")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return f.read()
+
+
 def build_one(old, version, notes, extra, rename=True):
     src = find_src(old)
     with open(os.path.join(src, "info.json"), encoding="utf-8-sig") as f:
@@ -206,8 +225,9 @@ def build_one(old, version, notes, extra, rename=True):
     if rename:
         info["title"] = f"{info.get('title', old)} (2.1 Fix)"
         orig_url = f"https://mods.factorio.com/mod/{old.replace(' ', '%20')}"
-        info["description"] = (f"Factorio 2.1 port of '{old}' by {orig_author} ({orig_url}). "
-                               f"All credit to the original author(s). " + info.get("description", ""))
+        summary = portal_summary(name)
+        info["description"] = summary or (f"Factorio 2.1 port of '{old}' by {orig_author} ({orig_url}). "
+                                          f"All credit to the original author(s). " + info.get("description", ""))
         info["author"] = f"{orig_author} (2.1 port)"
         info["homepage"] = orig_url
         info.pop("contact", None)

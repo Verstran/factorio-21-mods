@@ -68,6 +68,9 @@ def portal_releases(name):
 
 
 def description(old, new, info, notes):
+    custom = build.portal_description(new)  # hand-written text in portal/descriptions/<new>.md
+    if custom:
+        return custom.rstrip() + f"\n\nSource code and all changes: {SOURCE_URL}\n"
     orig = f"https://mods.factorio.com/mod/{old.replace(' ', '%20')}"
     lines = [
         f"Factorio 2.1 port of [{old}]({orig}) by {info.get('author', '').replace(' (2.1 port)', '')}.",
